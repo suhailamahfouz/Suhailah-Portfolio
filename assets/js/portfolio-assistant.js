@@ -1,13 +1,17 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'suhaila-portfolio-assistant-v1';
+  var STORAGE_KEY = 'suhaila-portfolio-assistant-v2';
   var CV_URL = 'assets/cv/Suhaila_ElGohry_CV.pdf';
   var CONTACT = {
     email: 'sohaailamahfouz@gmail.com',
     linkedin: 'https://www.linkedin.com/in/suhaila-elgohry/',
-    github: 'https://github.com/suhailamahfouz'
+    github: 'https://github.com/suhailamahfouz',
+    instagram: 'https://www.instagram.com/el_gohory/',
+    facebook: 'https://www.facebook.com/share/1FfTXeUfTL/',
+    whatsapp: 'https://wa.me/201019657755'
   };
+  var PROJECTS = window.PORTFOLIO_PROJECTS || [];
 
   var COPY = {
     en: {
@@ -26,7 +30,7 @@
       quick: {
         about: 'About Me', projects: 'My Projects', skills: 'Technical Skills', cv: 'Download CV', hire: 'Hire Me', contact: 'Contact Me'
       },
-      actions: { cv: 'Download CV', projects: 'View projects', contact: 'Contact Suhaila', linkedin: 'LinkedIn', github: 'GitHub' },
+      actions: { cv: 'Download CV', projects: 'View projects', contact: 'Contact Suhaila', linkedin: 'LinkedIn', github: 'GitHub', instagram: 'Instagram', facebook: 'Facebook', demo: 'Live demo' },
       replies: {
         about: 'Suhaila ElGohry is an emerging full-stack developer and a Computer Science & Artificial Intelligence student specializing in cybersecurity. Her project work focuses on practical, secure-minded web applications and end-to-end product workflows.',
         projects: 'Selected portfolio projects include RABAH Store (Arabic e-commerce), Team El-Tanazoly (telecom renewal management), Taxi Daily (driver finance tracking), Drive Up (driving-lesson management, in development), Smart Glass (assistive computer vision), and the Lecture Timetable Scheduler.',
@@ -62,7 +66,7 @@
       quick: {
         about: 'نبذة عني', projects: 'مشاريعي', skills: 'المهارات التقنية', cv: 'تحميل السيرة', hire: 'توظيفي', contact: 'تواصل معي'
       },
-      actions: { cv: 'تحميل السيرة الذاتية', projects: 'عرض المشاريع', contact: 'التواصل مع سهيلة', linkedin: 'لينكدإن', github: 'جيت هب' },
+      actions: { cv: 'تحميل السيرة الذاتية', projects: 'عرض المشاريع', contact: 'التواصل مع سهيلة', linkedin: 'لينكدإن', github: 'جيت هب', instagram: 'إنستغرام', facebook: 'فيسبوك', demo: 'العرض المباشر' },
       replies: {
         about: 'سهيلة الجوهري مطوّرة Full-Stack في بداية مسيرتها وطالبة علوم حاسب وذكاء اصطناعي متخصصة في الأمن السيبراني. يركّز عملها على تطبيقات ويب عملية تراعي الأمان وتغطي سير العمل من الواجهة إلى الخادم وقاعدة البيانات.',
         projects: 'تشمل مشاريع المحفظة المختارة: RABAH Store للتجارة الإلكترونية العربية، وTeam El-Tanazoly لإدارة تجديد خدمات الاتصالات، وTaxi Daily لتتبع مالية السائقين، وDrive Up لإدارة دروس القيادة (قيد التطوير)، وSmart Glass للمساعدة البصرية، وLecture Timetable Scheduler.',
@@ -118,6 +122,25 @@
 
   function now() { return Date.now(); }
 
+  // The original portfolio assistant used this friendly mascot. Keep it in the
+  // active widget instead of relying on the retired chat markup in index.html.
+  function mascotSvg(className) {
+    return [
+      '<svg class="' + className + '" aria-hidden="true" viewBox="0 0 120 120" focusable="false">',
+      '  <ellipse cx="46" cy="110" rx="13" ry="7" fill="#ffd7cb"></ellipse><ellipse cx="74" cy="110" rx="13" ry="7" fill="#ffd7cb"></ellipse>',
+      '  <circle cx="31" cy="68" r="20" fill="#ffc8b8"></circle><circle cx="89" cy="68" r="20" fill="#ffc8b8"></circle>',
+      '  <circle cx="39" cy="36" r="20" fill="#ffc8b8"></circle><circle cx="81" cy="36" r="20" fill="#ffc8b8"></circle>',
+      '  <circle cx="60" cy="27" r="20" fill="#ffc8b8"></circle><circle cx="60" cy="60" r="38" fill="#ffe3d9"></circle>',
+      '  <ellipse cx="38" cy="27" rx="14" ry="6.5" fill="#fff" opacity=".75" transform="rotate(-28 38 27)"></ellipse><ellipse cx="84" cy="24" rx="6" ry="3" fill="#fff" opacity=".55" transform="rotate(25 84 24)"></ellipse>',
+      '  <circle cx="13" cy="82" r="9" fill="#ffd7cb"></circle><circle cx="107" cy="82" r="9" fill="#ffd7cb"></circle>',
+      '  <ellipse cx="10" cy="78" rx="3" ry="2" fill="#fff" opacity=".75"></ellipse><ellipse cx="104" cy="78" rx="3" ry="2" fill="#fff" opacity=".75"></ellipse>',
+      '  <ellipse cx="28" cy="82" rx="7" ry="4.5" fill="#ff8d7b" opacity=".42"></ellipse><ellipse cx="92" cy="82" rx="7" ry="4.5" fill="#ff8d7b" opacity=".42"></ellipse>',
+      '  <g class="pa-mascot-eyes"><circle cx="44" cy="67" r="13.5" fill="#3a1410"></circle><circle cx="76" cy="67" r="13.5" fill="#3a1410"></circle><circle cx="44" cy="68" r="11" fill="#7d241b"></circle><circle cx="76" cy="68" r="11" fill="#7d241b"></circle><circle cx="40" cy="63" r="4.2" fill="#fff"></circle><circle cx="72" cy="63" r="4.2" fill="#fff"></circle><circle cx="49" cy="72" r="2" fill="#fff"></circle><circle cx="81" cy="72" r="2" fill="#fff"></circle><circle cx="47" cy="61" r="1.2" fill="#fff" opacity=".8"></circle><circle cx="79" cy="61" r="1.2" fill="#fff" opacity=".8"></circle></g>',
+      '  <path d="M52 86q8 8 16 0" fill="none" stroke="#3a1410" stroke-linecap="round" stroke-width="2.8"></path>',
+      '</svg>'
+    ].join('');
+  }
+
   function buildWidget() {
     var root = document.createElement('aside');
     root.id = 'portfolioAssistant';
@@ -126,7 +149,7 @@
     root.innerHTML = [
       '<section class="pa-dialog" id="paDialog" aria-hidden="true" aria-labelledby="paTitle" role="dialog">',
       '  <header class="pa-header">',
-      '    <span class="pa-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-10.7 6.8L4 20l1.7-4.4A7.5 7.5 0 1 1 20 11.5Z"></path><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"></path></svg></span>',
+      '    <span class="pa-mark pa-brand-mark" aria-hidden="true"><img class="pa-brand-logo" src="assets/images/se-logo.svg" alt=""></span>',
       '    <div class="pa-title"><strong id="paTitle"></strong><span id="paSubtitle"></span></div>',
       '    <div class="pa-controls">',
       '      <button class="pa-control pa-language" id="paLanguage" type="button"></button>',
@@ -145,7 +168,7 @@
       '<button class="pa-launcher" id="paLauncher" aria-controls="paDialog" aria-expanded="false" type="button">',
       '  <span class="pa-launcher-pulse" aria-hidden="true"></span>',
       '  <span class="pa-online-dot" aria-hidden="true"></span>',
-      '  <svg class="pa-chat-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-10.7 6.8L4 20l1.7-4.4A7.5 7.5 0 1 1 20 11.5Z"></path><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"></path></svg>',
+      '  ' + mascotSvg('pa-mascot pa-mascot--launcher'),
       '  <svg class="pa-close-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg>',
       '</button>'
     ].join('');
@@ -224,10 +247,25 @@
 
   function replyActions(key, locale) {
     var labels = COPY[locale].actions;
+    var projectId = typeof key === 'string' && key.indexOf('project:') === 0 ? key.slice(8) : '';
+    var project = null;
+    var projectIndex;
+    for (projectIndex = 0; projectIndex < PROJECTS.length; projectIndex += 1) {
+      if (PROJECTS[projectIndex].id === projectId) {
+        project = PROJECTS[projectIndex];
+        break;
+      }
+    }
+    if (project) {
+      var projectActions = [{ label: labels.projects, href: '#projects' }];
+      if (project.demo) projectActions.push({ label: labels.demo, href: project.demo, external: true });
+      if (project.github) projectActions.push({ label: labels.github, href: project.github, external: true });
+      return projectActions;
+    }
     if (key === 'cv') return [{ label: labels.cv, href: CV_URL, download: 'Suhaila_ElGohry_CV.pdf' }];
-    if (key === 'projects' || key === 'rabah' || key === 'tanazoly' || key === 'taxi' || key === 'driveup' || key === 'smartglass' || key === 'scheduler') return [{ label: labels.projects, href: '#works' }];
+    if (key === 'projects' || key === 'rabah' || key === 'tanazoly' || key === 'taxi' || key === 'driveup' || key === 'smartglass' || key === 'scheduler') return [{ label: labels.projects, href: '#projects' }];
     if (key === 'hire') return [{ label: labels.contact, href: '#contact' }, { label: labels.linkedin, href: CONTACT.linkedin, external: true }];
-    if (key === 'contact') return [{ label: labels.contact, href: 'mailto:' + CONTACT.email }, { label: labels.linkedin, href: CONTACT.linkedin, external: true }, { label: labels.github, href: CONTACT.github, external: true }];
+    if (key === 'contact') return [{ label: labels.contact, href: 'mailto:' + CONTACT.email }, { label: 'WhatsApp', href: CONTACT.whatsapp, external: true }, { label: labels.linkedin, href: CONTACT.linkedin, external: true }, { label: labels.instagram, href: CONTACT.instagram, external: true }, { label: labels.facebook, href: CONTACT.facebook, external: true }, { label: labels.github, href: CONTACT.github, external: true }];
     if (key === 'services') return [{ label: labels.contact, href: '#contact' }];
     return [];
   }
@@ -290,6 +328,15 @@
   function findTopic(question) {
     var normalized = normalize(question);
     var best = null;
+    PROJECTS.forEach(function (project) {
+      (project.keywords || []).forEach(function (term) {
+        var normalizedTerm = normalize(term);
+        if (normalizedTerm && normalized.indexOf(normalizedTerm) > -1) {
+          var score = normalizedTerm.length;
+          if (!best || score > best.score) best = { key: 'project:' + project.id, score: score };
+        }
+      });
+    });
     RULES.forEach(function (rule) {
       rule.terms.forEach(function (term) {
         if (normalized.indexOf(normalize(term)) > -1) {
@@ -302,6 +349,14 @@
   }
 
   function getReply(topic, locale) {
+    if (topic && topic.indexOf('project:') === 0) {
+      var projectId = topic.slice(8);
+      for (var index = 0; index < PROJECTS.length; index += 1) {
+        if (PROJECTS[index].id === projectId) {
+          return { text: PROJECTS[index].summary[locale], topic: topic };
+        }
+      }
+    }
     var replies = COPY[locale].replies;
     return { text: replies[topic] || COPY[locale].fallback, topic: topic || 'fallback' };
   }
@@ -373,9 +428,13 @@
     els.close.addEventListener('click', function () { closeAssistant(true); });
     els.clear.addEventListener('click', clearConversation);
     els.language.addEventListener('click', function () {
-      state.locale = state.locale === 'ar' ? 'en' : 'ar';
-      translateChrome();
-      renderMessages();
+      if (window.setPortfolioLanguage) {
+        window.setPortfolioLanguage(state.locale === 'ar' ? 'en' : 'ar');
+      } else {
+        state.locale = state.locale === 'ar' ? 'en' : 'ar';
+        translateChrome();
+        renderMessages();
+      }
     });
     els.quick.addEventListener('click', function (event) {
       var button = event.target.closest('[data-action]');
@@ -402,6 +461,15 @@
     renderMessages();
     bindEvents();
   }
+
+  document.addEventListener('portfolio-language-change', function (event) {
+    var nextLocale = event.detail && event.detail.language === 'ar' ? 'ar' : 'en';
+    if (state.locale !== nextLocale) {
+      state.locale = nextLocale;
+      translateChrome();
+      renderMessages();
+    }
+  });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();
