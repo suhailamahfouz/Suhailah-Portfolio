@@ -904,11 +904,15 @@ img{ height:auto; }
 .why-num{ flex:none; min-width:76px; font-family:var(--display); font-size:clamp(34px,4vw,48px); font-weight:800; line-height:1; color:var(--gold); direction:ltr; }
 .why-body h3{ margin:0 0 6px; font-size:17px; font-weight:700; color:var(--cream); }
 .why-body p{ margin:0; font-size:13.5px; line-height:1.8; color:var(--cream-dim); }
-.clients-block{ padding-top:clamp(36px,5vw,56px); border-top:1px solid var(--line); }
-.clients-title{ font-family:var(--display); font-size:clamp(22px,2.4vw,28px); font-weight:700; margin:0 0 24px; color:var(--cream); }
-.clients-list{ display:flex; flex-wrap:wrap; gap:12px; }
-.clients-list span{ padding:10px 20px; border:1px solid var(--line-strong); border-radius:999px; font-size:12.5px; font-weight:700; color:var(--cream-dim); direction:ltr; transition:border-color .3s ease, color .3s ease; }
-@media (hover:hover){ .clients-list span:hover{ border-color:var(--gold); color:var(--cream); } }
+.education-block{ padding-top:clamp(36px,5vw,56px); border-top:1px solid var(--line); }
+.education-title{ font-family:var(--display); font-size:clamp(22px,2.4vw,28px); font-weight:700; margin:0 0 24px; color:var(--cream); }
+.education-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.education-card{ min-height:148px; padding:22px; border:1px solid var(--line-strong); border-radius:18px; background:rgba(255,255,255,.018); transition:border-color .3s ease, transform .3s ease, background .3s ease; }
+.education-type{ display:block; margin-bottom:12px; color:var(--gold); font-size:10px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
+.education-card h4{ margin:0 0 9px; color:var(--cream); font-size:16px; line-height:1.35; }
+.education-card p{ margin:0; color:var(--cream-dim); font-size:12.5px; line-height:1.75; }
+@media (hover:hover){ .education-card:hover{ border-color:var(--gold); background:rgba(255,255,255,.04); transform:translateY(-3px); } }
+@media (max-width:600px){ .education-grid{ grid-template-columns:1fr; } .education-card{ min-height:0; padding:19px; } }
 @media (max-width:600px){
 .why-list{ padding-inline:22px 0; }
 .why-item{ gap:14px; padding:18px 0; }
@@ -2221,9 +2225,14 @@ html[dir="rtl"] .hero-single.hx .hx-title .hx-t2{inset-inline-end:max(5%,140px)}
               <li class="why-item"><span class="why-num" aria-hidden="true">04</span><div class="why-body"><h3 data-i18n="why_t4">تواصل مباشر</h3><p data-i18n="why_d4">تواصل واضح ومباشر مع العميل من بداية المشروع وحتى التسليم.</p></div></li>
               <li class="why-item"><span class="why-num" aria-hidden="true">05</span><div class="why-body"><h3 data-i18n="why_t5">مرونة في التنفيذ</h3><p data-i18n="why_d5">أقدر أتعامل مع أنواع مختلفة من المشاريع والمنصات حسب احتياج كل مشروع.</p></div></li>
           </ol>
-          <div class="clients-block reveal">
-            <h3 class="clients-title" data-i18n="clients_title">مشاريع وعلامات اشتغلت عليها</h3>
-            <div class="clients-list"><span>Medical House Clinics</span><span>Medical House Skin &amp; Beauty</span><span>Transit Restaurant &amp; Cafe</span><span>Koshary El Khediwy</span></div>
+          <div class="education-block reveal" aria-labelledby="education-heading">
+            <h3 class="education-title" data-i18n="education_title" id="education-heading">Education &amp; Training</h3>
+            <div class="education-grid">
+              <article class="education-card"><span class="education-type" data-i18n="education_type_degree">Academic education</span><h4 data-i18n="education_degree_title">B.Sc. in Computer Science &amp; Artificial Intelligence</h4><p data-i18n="education_degree_detail">Al Ryada University for Science and Technology · Cybersecurity specialization · Expected June 2028</p></article>
+              <article class="education-card"><span class="education-type" data-i18n="education_type_training">Training</span><h4 data-i18n="education_mean_title">MEAN Stack Development</h4><p data-i18n="education_mean_detail">National Telecommunication Institute (NTI) / ITIDA · 2026</p></article>
+              <article class="education-card"><span class="education-type" data-i18n="education_type_training">Training</span><h4 data-i18n="education_frontend_title">Front-End Web Development Summer Program</h4><p data-i18n="education_frontend_detail">National Telecommunication Institute (NTI) · Jul–Aug 2025 · Merto final project</p></article>
+              <article class="education-card"><span class="education-type" data-i18n="education_type_training">Training</span><h4 data-i18n="education_fortinet_title">Fortinet Cybersecurity Training</h4><p data-i18n="education_fortinet_detail">Cybersecurity training · 2026 · Not listed as a professional certification</p></article>
+            </div>
           </div>
         </div></section></div></div></div>
 <div class='services-section section' id='services-wrap'><div class='widget HTML' data-version='2' id='HTML6'><div class='widget-content'><section id="services"><div class="wrap">
@@ -2955,6 +2964,17 @@ document.addEventListener('DOMContentLoaded', function(){
     why_h2:{ar:'ليه ممكن تشتغل معايا؟',en:'Why work with me?'},
     why_lead:{ar:'التصميم بالنسبة لي مش مجرد تنفيذ طلبك، لكنه فهم للفكرة وتحويلها لحل بصري مناسب للبراند.',en:'For me, design is not just executing your request, it is understanding the idea and turning it into a visual solution that fits the brand.'},
     clients_title:{ar:'مشاريع وعلامات اشتغلت عليها',en:'Projects and brands I worked on'},
+    education_title:{ar:'التعليم والتدريب',en:'Education & Training'},
+    education_type_degree:{ar:'التعليم الأكاديمي',en:'Academic education'},
+    education_type_training:{ar:'تدريب',en:'Training'},
+    education_degree_title:{ar:'بكالوريوس علوم الحاسب والذكاء الاصطناعي',en:'B.Sc. in Computer Science & Artificial Intelligence'},
+    education_degree_detail:{ar:'جامعة الريادة للعلوم والتكنولوجيا · تخصص الأمن السيبراني · التخرج المتوقع يونيو 2028',en:'Al Ryada University for Science and Technology · Cybersecurity specialization · Expected June 2028'},
+    education_mean_title:{ar:'تطوير MEAN Stack',en:'MEAN Stack Development'},
+    education_mean_detail:{ar:'المعهد القومي للاتصالات (NTI) / ITIDA · 2026',en:'National Telecommunication Institute (NTI) / ITIDA · 2026'},
+    education_frontend_title:{ar:'البرنامج الصيفي لتطوير واجهات الويب',en:'Front-End Web Development Summer Program'},
+    education_frontend_detail:{ar:'المعهد القومي للاتصالات (NTI) · يوليو–أغسطس 2025 · مشروع Merto النهائي',en:'National Telecommunication Institute (NTI) · Jul–Aug 2025 · Merto final project'},
+    education_fortinet_title:{ar:'تدريب Fortinet للأمن السيبراني',en:'Fortinet Cybersecurity Training'},
+    education_fortinet_detail:{ar:'تدريب في الأمن السيبراني · 2026 · غير مدرج كشهادة احترافية',en:'Cybersecurity training · 2026 · Not listed as a professional certification'},
     why_t1:{ar:'أفكار مختلفة',en:'Different ideas'},
     why_d1:{ar:'بحاول دائمًا أقدم حلول بصرية مختلفة، بدل الاعتماد على أفكار مكررة أو قوالب جاهزة.',en:'I always try to offer different visual solutions instead of relying on repeated ideas or ready-made templates.'},
     why_t2:{ar:'اهتمام بالتفاصيل',en:'Attention to detail'},
