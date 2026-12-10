@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'suhaila-portfolio-assistant-v2';
+  var STORAGE_KEY = 'suhaila-portfolio-assistant-v3-en';
   var CV_URL = 'assets/cv/Suhaila_ElGohry_CV.pdf';
   var CONTACT = {
     email: 'sohaailamahfouz@gmail.com',
@@ -107,14 +107,8 @@
     { key: 'about', terms: ['about', 'who', 'bio', 'نبذة', 'من هي', 'مين هي', 'سهيلة', 'سهيلا'] }
   ];
 
-  var state = { locale: getInitialLocale(), messages: [], open: false, typing: false };
+  var state = { locale: 'en', messages: [], open: false, typing: false };
   var els = {};
-
-  function getInitialLocale() {
-    return document.documentElement.lang && document.documentElement.lang.toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
-  }
-
-  function isArabic(value) { return /[\u0600-\u06FF]/.test(value || ''); }
 
   function normalize(value) {
     return (value || '').toLowerCase().replace(/[\u064B-\u065F\u0670]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim();
@@ -144,15 +138,14 @@
   function buildWidget() {
     var root = document.createElement('aside');
     root.id = 'portfolioAssistant';
-    root.setAttribute('dir', state.locale === 'ar' ? 'rtl' : 'ltr');
-    root.setAttribute('lang', state.locale);
+    root.setAttribute('dir', 'ltr');
+    root.setAttribute('lang', 'en');
     root.innerHTML = [
       '<section class="pa-dialog" id="paDialog" aria-hidden="true" aria-labelledby="paTitle" role="dialog">',
       '  <header class="pa-header">',
-      '    <span class="pa-mark pa-brand-mark" aria-hidden="true"><img class="pa-brand-logo" src="assets/images/se-logo.svg" alt=""></span>',
+      '    <span class="pa-mark pa-brand-mark" aria-hidden="true"><img class="pa-brand-logo" src="assets/images/se-logo.png" alt=""></span>',
       '    <div class="pa-title"><strong id="paTitle"></strong><span id="paSubtitle"></span></div>',
       '    <div class="pa-controls">',
-      '      <button class="pa-control pa-language" id="paLanguage" type="button"></button>',
       '      <button class="pa-control" id="paClear" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 15H6L5 6M10 11v5M14 11v5"></path></svg></button>',
       '      <button class="pa-control" id="paClose" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>',
       '    </div>',
@@ -179,7 +172,6 @@
     els.launcher = root.querySelector('#paLauncher');
     els.close = root.querySelector('#paClose');
     els.clear = root.querySelector('#paClear');
-    els.language = root.querySelector('#paLanguage');
     els.messages = root.querySelector('#paMessages');
     els.typing = root.querySelector('#paTyping');
     els.typingLabel = root.querySelector('.pa-typing b');
@@ -192,16 +184,14 @@
   }
 
   function translateChrome() {
-    var copy = COPY[state.locale];
-    els.root.dir = state.locale === 'ar' ? 'rtl' : 'ltr';
-    els.root.lang = state.locale;
+    var copy = COPY.en;
+    els.root.dir = 'ltr';
+    els.root.lang = 'en';
     els.title.textContent = copy.title;
     els.subtitle.textContent = copy.subtitle;
     els.launcher.setAttribute('aria-label', state.open ? copy.close : copy.open);
     els.close.setAttribute('aria-label', copy.close);
     els.clear.setAttribute('aria-label', copy.clear);
-    els.language.textContent = copy.language;
-    els.language.setAttribute('aria-label', copy.language);
     els.input.placeholder = copy.input;
     els.sendText.textContent = copy.send;
     els.typingLabel.textContent = copy.typing;
@@ -364,7 +354,6 @@
   function sendQuestion(question, forcedTopic) {
     var value = (question || '').trim();
     if (!value || state.typing) return;
-    if (isArabic(value) && state.locale !== 'ar') { state.locale = 'ar'; translateChrome(); }
     var userMessage = { role: 'user', text: value, time: now(), locale: state.locale };
     state.messages.push(userMessage);
     appendMessage(userMessage);
@@ -427,15 +416,6 @@
     els.launcher.addEventListener('click', function () { state.open ? closeAssistant(false) : openAssistant(); });
     els.close.addEventListener('click', function () { closeAssistant(true); });
     els.clear.addEventListener('click', clearConversation);
-    els.language.addEventListener('click', function () {
-      if (window.setPortfolioLanguage) {
-        window.setPortfolioLanguage(state.locale === 'ar' ? 'en' : 'ar');
-      } else {
-        state.locale = state.locale === 'ar' ? 'en' : 'ar';
-        translateChrome();
-        renderMessages();
-      }
-    });
     els.quick.addEventListener('click', function (event) {
       var button = event.target.closest('[data-action]');
       if (button) sendQuick(button.dataset.action);
@@ -461,15 +441,6 @@
     renderMessages();
     bindEvents();
   }
-
-  document.addEventListener('portfolio-language-change', function (event) {
-    var nextLocale = event.detail && event.detail.language === 'ar' ? 'ar' : 'en';
-    if (state.locale !== nextLocale) {
-      state.locale = nextLocale;
-      translateChrome();
-      renderMessages();
-    }
-  });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();
